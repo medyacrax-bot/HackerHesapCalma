@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Account Intelligence Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --green:#00ff66;
+  --stroke:rgba(0,255,102,.25);
+  --bg:#020402;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;height:100%;
+  background:var(--bg);
+  color:var(--green);
+  font-family: Consolas, monospace;
+}
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+.wrap{
+  position:relative;
+  z-index:1;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.panel{
+  width:820px;
+  background:rgba(0,0,0,.65);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  padding:26px;
+  backdrop-filter:blur(6px);
+}
+h1{
+  text-align:center;
+  margin:0 0 8px;
+  font-size:22px;
+  letter-spacing:1px;
+}
+.sub{
+  text-align:center;
+  font-size:12px;
+  opacity:.7;
+  margin-bottom:20px;
+}
+input{
+  width:100%;
+  padding:14px 18px;
+  background:#000;
+  border:1px solid var(--stroke);
+  border-radius:999px;
+  color:var(--green);
+  font-size:15px;
+  outline:none;
+}
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+button{
+  background:#000;
+  border:1px solid var(--stroke);
+  color:var(--green);
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+}
+button:hover{
+  box-shadow:0 0 20px rgba(0,255,102,.15);
+}
+.footer{
+  text-align:center;
+  margin-top:16px;
+  font-size:12px;
+  opacity:.6;
+}
+
+/* RESULT */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:none;
+  z-index:10;
+  justify-content:center;
+  align-items:center;
+}
+.overlay.show{display:flex}
+.modal{
+  width:720px;
+  background:#000;
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  padding:16px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:10px;
+}
+img{
+  width:100%;
+  border-radius:12px;
+  border:1px solid var(--stroke);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="wrap">
+  <div class="panel">
+    <h1>ACCOUNT INTELLIGENCE PANEL</h1>
+    <div class="sub">Digital Account Analysis & Recovery Interface</div>
+
+    <input id="query" placeholder="Username / profile / account identifier">
+
+    <div class="buttons">
+      <button onclick="openResult()">Fake Hesap Kime Ait</button>
+      <button onclick="openResult()">Hesabı Geri Al</button>
+      <button onclick="openResult()">Hesabı Çal</button>
+      <button onclick="openResult()">IP / Kaynak Analizi</button>
+      <button onclick="openResult()">OSINT Sorgu</button>
+    </div>
+
+    <div class="footer">Powered By Albat Rio</div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="top">
+      <span>Analysis Result</span>
+      <button onclick="closeResult()">Close (ESC)</button>
+    </div>
+    <img src="nah.png" alt="Result">
+  </div>
+</div>
+
+<script>
+/* MATRIX */
+const c=document.getElementById("matrix");
+const x=c.getContext("2d");
+let w,h,cols,drops;
+const fs=18;
+const chars="01ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコ";
+function resize(){
+  w=c.width=innerWidth;
+  h=c.height=innerHeight;
+  cols=Math.floor(w/fs);
+  drops=Array(cols).fill(1);
+}
+function draw(){
+  x.fillStyle="rgba(0,0,0,.06)";
+  x.fillRect(0,0,w,h);
+  x.fillStyle="#00ff66";
+  x.font=fs+"px monospace";
+  for(let i=0;i<drops.length;i++){
+    const t=chars[Math.random()*chars.length|0];
+    x.fillText(t,i*fs,drops[i]*fs);
+    if(drops[i]*fs>h&&Math.random()>0.975)drops[i]=0;
+    drops[i]++;
+  }
+  requestAnimationFrame(draw);
+}
+resize();draw();
+addEventListener("resize",resize);
+
+/* RESULT */
+function openResult(){
+  document.getElementById("overlay").classList.add("show");
+}
+function closeResult(){
+  document.getElementById("overlay").classList.remove("show");
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeResult();
+});
+</script>
+
+</body>
+</html>
